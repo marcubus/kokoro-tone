@@ -2,7 +2,7 @@
 
 # Pinned by digest: the gateway's whole job is deterministic audio processing,
 # so the interpreter must not drift between rebuilds.
-FROM python:3.12-slim-bookworm@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df AS ffmpeg
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS ffmpeg
 
 # Debian's ffmpeg package is 455 MB, and ~292 MB of that is libraries the audio
 # chain never loads: libllvm15 (114 MB, via mesa), libflite1 (27 MB of TTS
@@ -45,7 +45,7 @@ RUN cd /tmp \
     && rm -rf /tmp/ffmpeg*
 
 
-FROM python:3.12-slim-bookworm@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df AS build
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS build
 
 # uv resolves and installs; pip is not used at build time, and uv does not ship.
 COPY --from=ghcr.io/astral-sh/uv:0.13.5 /uv /usr/local/bin/uv
@@ -61,7 +61,7 @@ COPY src ./src
 RUN uv sync --frozen --no-dev --no-editable
 
 
-FROM python:3.12-slim-bookworm@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64
 
 LABEL org.opencontainers.image.title="kokoro-tone" \
       org.opencontainers.image.description="OpenAI-compatible TTS gateway for Kokoro-FastAPI, with prosody presets and a tone chain." \
